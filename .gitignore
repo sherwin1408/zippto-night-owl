@@ -5,3 +5,9 @@ data/*.duckdb
 !data/README.md
 !data/questions.md
 !data/schema_summary.md
+!data/cost_sheet.json
+
+.venv/
+.venv
+__pycache__/
+*.pyc
