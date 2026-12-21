@@ -1,0 +1,7 @@
+﻿data/*.zip
+data/*.csv
+data/*.parquet
+data/*.duckdb
+!data/README.md
+!data/questions.md
+!data/schema_summary.md
