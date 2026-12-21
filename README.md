@@ -3,9 +3,9 @@
 Evaluating whether midnight–4 AM (`00:00–03:59 IST`) deliveries are profitable for Zippto and whether the `free_delivery` experiment should roll out.
 
 ## Headline Findings
-* **Night orders lose ₹21.52/order** (vs. **+₹97.17/order** during the day), inclusive of `₹2,300/store-night` fixed costs (including zero-order store-nights).
-* **All four cities are negative at night:** Hyderabad (`−₹52.14`), Gurugram (`−₹50.65`), Mumbai (`−₹9.41`), Bengaluru (`−₹1.77`).
-* **Do not roll out `free_delivery`:** Night orders/user rose **+14.85%** (`p = 1.66e-10`), but CM ex-store/user fell **−30.96%** (`−₹12.48/user`, `p = 5.50e-48`).
+- **Night orders lose ₹21.52/order** (vs. **+₹97.17/order** during the day), inclusive of `₹2,300/store-night` fixed costs (including zero-order store-nights).
+- **All four cities are negative at night:** Hyderabad (`−₹52.14`), Gurugram (`−₹50.65`), Mumbai (`−₹9.41`), Bengaluru (`−₹1.77`).
+- **Do not roll out `free_delivery`:** Night orders/user rose **+14.85%** (`p = 1.66e-10`), but CM ex-store/user fell **−30.96%** (`−₹12.48/user`, `p = 5.50e-48`).
 
 ## Repository Structure
 - `dashboard/app.py` — Interactive Streamlit + Plotly CFO dashboard
