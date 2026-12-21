@@ -1,0 +1,50 @@
+# Zippto Night Owl — CFO Decision Memo
+
+**To:** CFO, Zippto  
+**From:** Data Analytics  
+**Date:** December 2026  
+**Subject:** Midnight–4 AM Delivery Profitability & Free-Delivery Experiment Readout  
+
+---
+
+## Executive Recommendation
+1. **Do NOT roll out `free_delivery` for night orders.** Although the experiment lifted night orders/user by **+14.85%** (p = 1.66e-10), waiving the ₹25 delivery fee reduced contribution margin (ex-store) per user by **−30.96%** (₹40.30 → ₹27.82, p = 5.50e-48).
+2. **Pause or reprice night windows in Hyderabad and Gurugram first.** Night deliveries lose **₹21.52/order** overall (vs. **+₹97.17/order** during the day), driven by Hyderabad (**−₹52.14**) and Gurugram (**−₹50.65**).
+3. **Protect Mumbai and Bengaluru with higher minimum-order thresholds or delivery fees.** Both are near breakeven (**−₹9.41** and **−₹1.77** per night order) with strong repeat demand (**85.72%** repeat rate across 8,968 night customers).
+
+---
+
+## Key Metrics (Post-Launch: 2026-09-28+ IST)
+| Metric | Day (06:00–23:59) | Night (00:00–03:59) |
+|---|---:|---:|
+| Delivered Orders | 144,383 | 29,343 (16.89% share) |
+| Average Order Value (GMV) | ₹575.30 | ₹475.08 |
+| On-Time Delivery % | 66.58% | 80.31% |
+| Refund Rate (% of GMV) | 1.83% | 2.73% |
+| Contribution Margin / Order (incl. zero-order store-nights) | +₹97.17 | **−₹21.52** |
+
+### Night Contribution Margin / Order by City (Q7)
+| City | Night Orders | CM / Night Order (INR) |
+|---|---:|---:|
+| Hyderabad | 5,061 | −₹52.14 |
+| Gurugram | 5,239 | −₹50.65 |
+| Mumbai | 8,973 | −₹9.41 |
+| Bengaluru | 10,070 | −₹1.77 |
+
+---
+
+## Experiment Readout: `free_delivery` vs. `control` (M4)
+* **SRM Check (50/50 split):** `control = 20,902`, `free_delivery = 21,098` (`chi2 = 0.9147`, `p = 0.3389` → **PASS**).
+* **Night Orders / User:** `0.6501` → `0.7467` (**+0.0966 / +14.85%**, 95% CI `[+0.0670, +0.1262]`, `p = 1.66e-10`).
+* **Night GMV / User:** `₹308.51` → `₹355.09` (**+₹46.57 / +15.10%**, 95% CI `[+₹32.03, +₹61.11]`, `p = 3.47e-10`).
+* **Night CM (ex-store) / User:** `₹40.30` → `₹27.82` (**−₹12.48 / −30.96%**, 95% CI `[−₹14.16, −₹10.80]`, `p = 5.50e-48`).
+* **Guardrails:** AOV (`₹474.54` vs. `₹475.54`) and refund rate (`2.76%` vs. `2.71%`) were essentially flat; waiving the `₹25.00` delivery fee compressed CM ex-store/order from `₹61.99` to `₹37.26`.
+
+---
+
+## Data Quality & Methodology Notes (M1)
+* **Raw vs. Cleaned:** `340,249` raw rows → `316,981` cleaned delivered orders (16 weeks) and `173,726` post-launch delivered orders.
+* **Duplicates & Test Orders:** Removed `1,133` exact duplicate rows (`3,702` duplicate `order_id` pairs, all same-status) and `917` `is_test = True` rows.
+* **Timezone Normalization:** Confirmed DuckDB `read_csv_auto` normalized the `102,224` `Z`-suffixed `legacy_pos` timestamps to `+05:30`; removed a double-shift so hours `04:00–05:59 IST` are `0` for both `app` and `legacy_pos`.
+* **Refund Linkage:** Refund rows carry a `-R` suffix (e.g., `O0306630-R`). Stripping `-R` matched `10,005` delivered orders for Net GMV (Q2) and Refund Rate (Q9).
+* **Fixed Night Store Cost:** Applied `₹2,300` per `night_enabled` store per night across the full post-launch date × store spine, including zero-order store-nights.
