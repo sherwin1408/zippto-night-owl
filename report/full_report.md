@@ -121,6 +121,8 @@ Q9 (Refund rate):
 0     False  83063651.18    1517763.18             1.83
 1      True  13940154.26     381125.67             2.73
 
+Q10 (Exact duplicate rows removed): 1133
+
 Q11 (Raw rows with UTC timestamps): 102224
 
 Q12 (Experiment night orders/user):
@@ -128,7 +130,6 @@ Q12 (Experiment night orders/user):
 0          control           20902             13589.0                 0.6501
 1    free_delivery           21098             15754.0                 0.7467
    Lift: +0.0966 orders/user (+14.85%), 95% CI [+0.0670, +0.1262], p = 1.66e-10
-
    === 1. SRM Check (50/50 split) ===
 control=20,902, free_delivery=21,098, total=42,000
 chi2=0.9147, p_value=0.3389 -> PASS
@@ -148,7 +149,6 @@ control=40.2984, free_delivery=27.8211, diff=-12.4774 (-30.96%)
 === 5. Guardrails (among users with >=1 night order) ===
 control        | AOV=INR 474.54 | Refund=2.76% | AvgFee=INR 25.00 | CM_ex_store/order=INR 61.99
 free_delivery  | AOV=INR 475.54 | Refund=2.71% | AvgFee=INR 0.00 | CM_ex_store/order=INR 37.26
-
 === M4 Conversion & Frequency (since launch) ===
 Conversion (any night order): control=0.2118, free_delivery=0.2153, diff=+0.0035 (+1.67%), 95% CI=[-0.0043, +0.0114], p=3.7728e-01
 Frequency (orders/user): control=0.6501, free_delivery=0.7467, diff=+0.0966 (+14.85%), 95% CI=[+0.0670, +0.1262], p=1.6610e-10
